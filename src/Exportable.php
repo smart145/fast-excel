@@ -353,7 +353,7 @@ trait Exportable
         }
 
         foreach (array_values($this->columns_width) as $key => $value) {
-            $sheet->setColumnWidth($value, $key + 1); // excel start from column 1
+            $sheet->setColumnWidth($value, $key + 1); // Excel start from column 1
         }
     }
 }
