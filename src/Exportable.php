@@ -131,6 +131,9 @@ trait Exportable
                 $writer->addNewSheetAndMakeItCurrent();
             }
         }
+
+        $this->resizeColumnWidths($writer);
+
         $writer->close();
     }
 
@@ -335,5 +338,22 @@ trait Exportable
         $this->columns_width = $widths;
 
         return $this;
+    }
+
+    /**
+     * @param $writer
+     * @return void
+     */
+    private function resizeColumnWidths($writer)
+    {
+        $sheet = $writer->getCurrentSheet();
+
+        if (empty($this->columns_width)) {
+            return;
+        }
+
+        foreach (array_values($this->columns_width) as $key => $value) {
+            $sheet->setColumnWidth($value, $key + 1); // excel start from column 1
+        }
     }
 }
