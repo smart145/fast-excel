@@ -1,5 +1,4 @@
 /vendor
+/composer.lock
 /.idea
 /build
-/composer.lock
-.phpunit.result.cache
