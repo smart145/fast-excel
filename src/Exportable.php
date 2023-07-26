@@ -326,9 +326,13 @@ trait Exportable
         return $this;
     }
 
+    /**
+     * @param $widths
+     * @return $this
+     */
     public function setColumnsWidth($widths)
     {
-        $this->columns_width = Arr::except($widths, ['_id']); // _id is only used for group in PDF
+        $this->columns_width = $widths;
 
         return $this;
     }
