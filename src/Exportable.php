@@ -131,8 +131,9 @@ trait Exportable
                 $writer->addNewSheetAndMakeItCurrent();
             }
         }
-
-        $this->resizeColumnWidths($writer);
+        if ($has_sheets) {
+            $this->resizeColumnWidths($writer->getCurrentSheet());
+        }
 
         $writer->close();
     }
@@ -341,14 +342,12 @@ trait Exportable
     }
 
     /**
-     * @param $writer
+     * @param $sheet
      * @return void
      */
-    private function resizeColumnWidths($writer)
+    private function resizeColumnWidths($sheet): void
     {
-        $sheet = $writer->getCurrentSheet();
-
-        if (empty($this->columns_width)) {
+        if (empty($this->columns_width) || empty($sheet)) {
             return;
         }
 
