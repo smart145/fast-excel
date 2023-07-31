@@ -253,12 +253,13 @@ trait Exportable
 
         $writer->addRow(Row::fromValues($keys, $this->header_style));
 
-        $sheet = $writer->getCurrentSheet();
+        if (!empty($this->columns_width)) {
+            $sheet = $writer->getCurrentSheet();
 
-        foreach (array_values($this->columns_width) as $key => $value) {
-            $sheet->setColumnWidth($value, $key + 1); // Excel start from column 1
+            foreach (array_values($this->columns_width) as $key => $value) {
+                $sheet->setColumnWidth($value, $key + 1); // Excel start from column 1
+            }
         }
-
 //        $writer->addRow(WriterEntityFactory::createRowFromArray($keys, $this->header_style));
     }
 
