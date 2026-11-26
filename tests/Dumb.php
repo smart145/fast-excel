@@ -16,7 +16,7 @@ class Dumb extends Model
      *
      * @param $data
      */
-    public function __construct($data)
+    public function __construct($data = null)
     {
         parent::__construct();
         $this->data = $data;
